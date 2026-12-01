@@ -6,13 +6,6 @@ import { getTechWorkspaceItems } from "@features/tech/queries";
 const items = await getTechWorkspaceItems();
 ---
 
-<BaseLayout
-  title="기술 문서 저장소 | Hyun-Tak Lee"
-  description="사용한 기술 스펙과 아키텍처 의사결정 기록을 탐색할 수 있는 공간입니다.">
-  <TechWorkspace
-    title="기술 문서 저장소"
-    description="사용한 기술 스펙과 아키텍처 의사결정 기록을 탐색할 수 있습니다."
-    badge="엔지니어링 노트"
-    items={items}
-  />
+<BaseLayout title="기술 | Hyun-Tak Lee">
+  <TechWorkspace title="기술" badge="엔지니어링 노트" items={items} />
 </BaseLayout>

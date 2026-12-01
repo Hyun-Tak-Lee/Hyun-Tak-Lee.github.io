@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = "기술 문서 저장소",
-  description = "사용한 기술 스펙과 아키텍처 의사결정 기록을 탐색할 수 있습니다.",
+  title = "기술",
+  description,
   badge = "엔지니어링 노트",
   totalCount,
 } = Astro.props;
@@ -27,7 +27,7 @@ const {
     <h1 class="text-3xl medium:text-4xl expanded:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brand to-brand-hover">
       {title}
     </h1>
-    <p class="text-sm medium:text-base text-text-muted mt-2">{description}</p>
+    {description && <p class="text-sm medium:text-base text-text-muted mt-2">{description}</p>}
   </div>
 
   <!-- 탐색기 드로어 토글 버튼(compact·medium) & 전체 수량 -->
