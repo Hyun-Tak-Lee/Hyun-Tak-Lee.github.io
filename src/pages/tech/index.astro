@@ -1,11 +1,22 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import TechWorkspace from "@features/tech/workspace/TechWorkspace.astro";
-import { getTechWorkspaceItems } from "@features/tech/queries";
+import PostDirectory from "@components/PostDirectory.astro";
+import { getSortedTechPosts } from "@features/tech/queries";
 
-const items = await getTechWorkspaceItems();
+const techPosts = await getSortedTechPosts();
+const items = techPosts.map((post) => ({
+  id: post.id,
+  data: post.data,
+}));
 ---
 
 <BaseLayout title="기술 | Hyun-Tak Lee">
-  <TechWorkspace title="기술" badge="엔지니어링 노트" items={items} />
+  <PostDirectory
+    title="기술"
+    badge="엔지니어링 노트"
+    subtitle="기술 스펙 및 아키텍처 의사결정"
+    basePath="/tech"
+    emptyMessage="등록된 기술 문서가 없습니다."
+    items={items}
+  />
 </BaseLayout>

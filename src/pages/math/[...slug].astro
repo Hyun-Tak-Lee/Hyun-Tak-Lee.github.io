@@ -1,0 +1,26 @@
+---
+import { render } from "astro:content";
+import TechDetailLayout from "@features/tech/detail/TechDetailLayout.astro";
+import { getSortedMathPosts } from "@features/math/queries";
+
+export async function getStaticPaths() {
+  const mathPosts = await getSortedMathPosts();
+  return mathPosts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<TechDetailLayout
+  sectionLabel="수학"
+  backHref="/math"
+  backLabel="수학 목록으로 돌아가기"
+  tagsTitle="태그"
+  data={post.data}
+  headings={headings}
+  Content={Content}
+/>

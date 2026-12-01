@@ -1,11 +1,23 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import ProjectShowcase from "@features/projects/showcase/ProjectShowcase.astro";
-import { getProjectShowcaseItems } from "@features/projects/queries";
+import PostDirectory from "@components/PostDirectory.astro";
+import { getEnrichedProjects } from "@features/projects/queries";
 
-const items = await getProjectShowcaseItems();
+const enrichedProjects = await getEnrichedProjects();
+const items = enrichedProjects.map(({ entry, architecture }) => ({
+  id: entry.id,
+  data: entry.data,
+  hasArchitecture: Boolean(architecture),
+}));
 ---
 
 <BaseLayout title="프로젝트 | Hyun-Tak Lee">
-  <ProjectShowcase title="프로젝트" badge="PROJECTS" items={items} />
+  <PostDirectory
+    title="프로젝트"
+    badge="PROJECTS"
+    subtitle="시스템 설계 및 구현 아카이브"
+    basePath="/projects"
+    emptyMessage="등록된 프로젝트가 없습니다."
+    items={items}
+  />
 </BaseLayout>
