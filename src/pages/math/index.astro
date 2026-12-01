@@ -1,7 +1,22 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import PostDirectory from "@components/PostDirectory.astro";
+import { getSortedMathPosts } from "@features/math/queries";
+
+const mathPosts = await getSortedMathPosts();
+const items = mathPosts.map((post) => ({
+  id: post.id,
+  data: post.data,
+}));
 ---
 
 <BaseLayout title="수학 | Hyun-Tak Lee">
-  <section aria-label="Math" class="flex-1"></section>
+  <PostDirectory
+    title="수학"
+    badge="MATHEMATICS"
+    subtitle="공학 수학 및 원리 정리"
+    basePath="/math"
+    emptyMessage="등록된 수학 문서가 없습니다."
+    items={items}
+  />
 </BaseLayout>

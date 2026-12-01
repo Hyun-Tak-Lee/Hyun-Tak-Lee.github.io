@@ -72,7 +72,7 @@ const { countsByFilter, displayedIssues } = Astro.props;
     class="grid grid-cols-1 expanded:grid-cols-2 large:grid-cols-3 gap-4 medium:gap-6">
     {displayedIssues.map((post) => (
       <a
-        href={`/${post.collectionType}?file=${post.id}`}
+        href={`/${post.collectionType}/${post.id}`}
         data-issue-filters={post.filters.join(" ")}
         class:list={[
           "issue-card group relative flex flex-col justify-between p-5 medium:p-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism hover:shadow-neumorphism-hover transition-all duration-300 hover:-translate-y-0.5 overflow-hidden",

@@ -16,8 +16,9 @@ const { Content, headings } = await render(post);
 ---
 
 <TechDetailLayout
-  backLabel="기술 문서 저장소로 돌아가기"
-  itemId={post.id}
+  sectionLabel="기술"
+  backHref="/tech"
+  backLabel="기술 목록으로 돌아가기"
   data={post.data}
   headings={headings}
   Content={Content}
