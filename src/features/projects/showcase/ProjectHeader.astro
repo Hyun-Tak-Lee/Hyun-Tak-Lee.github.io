@@ -10,15 +10,15 @@ interface Props {
 }
 
 const {
-  title = "프로젝트 쇼케이스",
-  description = "수행한 웹 애플리케이션과 시스템 인프라 구축 프로젝트의 아키텍처와 구현 세부 사항을 집중적으로 살펴볼 수 있습니다.",
-  badge = "PROJECT SHOWCASE",
+  title = "프로젝트",
+  description,
+  badge = "PROJECTS",
   totalCount,
   architectureCount = 0,
 } = Astro.props;
 ---
 
-<!-- 프로젝트 쇼케이스 상단 헤더 -->
+<!-- 프로젝트 상단 헤더 -->
 <header class="p-6 medium:p-8 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism flex flex-col expanded:flex-row expanded:items-end justify-between gap-4">
   <div>
     <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -29,9 +29,11 @@ const {
     <h1 class="text-3xl medium:text-4xl expanded:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brand to-brand-hover">
       {title}
     </h1>
-    <p class="text-sm medium:text-base text-text-muted mt-2 max-w-3xl leading-relaxed">
-      {description}
-    </p>
+    {description && (
+      <p class="text-sm medium:text-base text-text-muted mt-2 max-w-3xl leading-relaxed">
+        {description}
+      </p>
+    )}
   </div>
 
   <!-- 목록 드로어 토글 버튼(compact·medium) & 쇼케이스 수량 요약 -->
