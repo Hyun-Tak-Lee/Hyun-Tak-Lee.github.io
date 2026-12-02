@@ -18,3 +18,11 @@
 ## Accessibility Standards
 
 - **시맨틱 마크업**: 모든 비텍스트 요소에는 대체 텍스트 또는 접근성 레이블을 지정하며, 외부 링크에는 보안 속성을 명시한다.
+
+## Domain Docs
+
+각 도메인(`project`, `tech`, `math`)의 콘텐츠나 관련 코드를 작성·수정할 때는 아래 문서를 함께 참조한다.
+
+- **Project**: `docs/project.md`
+- **Tech**: `docs/tech.md`
+- **Math**: `docs/math.md`

@@ -1,7 +1,8 @@
 ---
 title: "Redis 커넥션 요청 실패 시 버퍼 잔류와 정합성 문제"
 pubDate: 2026-11-26
-category: "Backend"
+kind: "Tech"
+category: "Database"
 sub_category: ["Redis", "Distributed Lock", "Network"]
 description: "클라이언트에서 커넥션 요청이 실패하더라도 서버 및 소켓 버퍼에 요청·응답 데이터가 남아 발생할 수 있는 실행 불일치와 응답 밀림 문제 정리"
 tags: ["Redis", "TCP", "Distributed Lock", "Concurrency"]
