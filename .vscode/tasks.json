@@ -25,6 +25,18 @@
         "kind": "build",
         "isDefault": true
       }
+    },
+    {
+      "label": "Build",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "group": "build"
     }
   ]
 }

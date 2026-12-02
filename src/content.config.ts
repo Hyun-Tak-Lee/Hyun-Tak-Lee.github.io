@@ -47,6 +47,7 @@ export type ArchitectureData = z.infer<typeof architectureSchema>;
 export type ArchitectureFragment = z.infer<typeof architectureFragmentSchema>;
 
 export const postSchema = z.object({
+  kind: z.string().optional(),
   category: z.string(),
   sub_category: z.array(z.string()).optional(),
   title: z.string(),

@@ -1,6 +1,7 @@
 ---
 title: "커밋된 데이터베이스 트랜잭션의 데이터 손실 유형 및 원인"
 pubDate: 2026-11-21
+kind: "Tech"
 category: "Database"
 sub_category: ["Transaction", "Architecture"]
 description: "비동기 복제와 디스크 플러시 지연에 따른 지속성(Durability) 한계, 그리고 격리성(Isolation) 부재로 인한 갱신 손실 등 커밋된 데이터가 유실되는 주요 메커니즘"
