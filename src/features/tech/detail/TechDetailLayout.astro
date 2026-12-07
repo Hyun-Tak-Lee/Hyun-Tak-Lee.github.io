@@ -57,11 +57,24 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
             {data.description}
           </p>
         )}
-        <time
-          datetime={data.pubDate.toISOString()}
-          class="block text-xs medium:text-sm text-text-muted font-mono">
-          {formatDate(data.pubDate)}
-        </time>
+        <div class="flex flex-wrap items-center gap-3">
+          <time
+            datetime={data.pubDate.toISOString()}
+            class="block text-xs medium:text-sm text-text-muted font-mono">
+            {formatDate(data.pubDate)}
+          </time>
+          {typeof data.tested === "boolean" && (
+            <span
+              class:list={[
+                "text-xs font-bold px-2.5 py-0.5 rounded-full font-mono border",
+                data.tested
+                  ? "bg-accent/10 text-accent border-accent/20"
+                  : "bg-glass-bg text-text-muted border-glass-border",
+              ]}>
+              {data.tested ? "테스트 완료" : "테스트 미완료"}
+            </span>
+          )}
+        </div>
       </header>
 
       {data.image && (

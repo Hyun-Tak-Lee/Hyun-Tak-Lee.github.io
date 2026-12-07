@@ -6,6 +6,7 @@ category: "Database"
 sub_category: ["Distributed System", "Architecture"]
 description: "고가용성 분산 환경에서 네트워크 분할(P)이 전제될 때 일관성(C)과 가용성(A) 사이의 트레이드오프 및 CP·AP 설계 기준 정리"
 tags: ["CAP", "High Availability", "Distributed System", "Consistency", "Availability", "Partition Tolerance"]
+tested: false
 ---
 
 고가용성(High Availability)을 확보하기 위해 데이터를 여러 노드에 분산·복제하는 시스템에서는 노드 간 통신 장애가 발생할 때 데이터 정합성과 서비스 지속성 사이에 근본적인 트레이드오프가 발생한다. CAP 정리는 분산 데이터 저장소가 동시에 만족할 수 있는 속성의 한계를 정의하는 이론이다.

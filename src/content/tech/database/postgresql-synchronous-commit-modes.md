@@ -6,6 +6,7 @@ category: "Database"
 sub_category: ["PostgreSQL", "TimescaleDB", "Replication"]
 description: "PostgreSQL 및 TimescaleDB 동기 복제 환경에서 Standby의 WAL 처리 단계에 따른 응답(ACK) 기준(remote_write, on, remote_apply)과 내구성·지연 시간 트레이드오프"
 tags: ["PostgreSQL", "TimescaleDB", "Replication", "WAL", "Synchronous Commit", "High Availability"]
+tested: false
 ---
 
 PostgreSQL 및 이를 기반으로 동작하는 TimescaleDB는 스트리밍 복제(Streaming Replication) 환경에서 `synchronous_commit` 설정을 통해 Primary 노드가 클라이언트에 커밋 성공을 반환하기 전, Standby 노드가 WAL(Write-Ahead Log)을 어느 단계까지 처리하고 응답(ACK)할지 제어할 수 있다.

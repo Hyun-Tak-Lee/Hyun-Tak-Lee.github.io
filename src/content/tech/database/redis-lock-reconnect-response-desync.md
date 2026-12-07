@@ -6,6 +6,7 @@ category: "Database"
 sub_category: ["Redis", "Distributed Lock", "Network"]
 description: "클라이언트에서 커넥션 요청이 실패하더라도 서버 및 소켓 버퍼에 요청·응답 데이터가 남아 발생할 수 있는 실행 불일치와 응답 밀림 문제 정리"
 tags: ["Redis", "TCP", "Distributed Lock", "Concurrency"]
+tested: false
 ---
 
 클라이언트가 Redis 커넥션을 통해 명령을 전송한 뒤 타임아웃이나 네트워크 오류로 요청을 실패 처리하더라도, 해당 요청과 응답 데이터가 TCP 소켓 버퍼나 서버 측 버퍼에 그대로 남아 있을 수 있다. 클라이언트 관점의 요청 실패가 서버 관점의 미실행을 보장하지 않기 때문에, 커넥션 재사용 여부와 무관하게 데이터 정합성 및 응답 매칭 문제가 발생한다.

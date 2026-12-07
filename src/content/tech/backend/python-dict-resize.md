@@ -6,6 +6,7 @@ category: "Backend"
 sub_category: ["Python", "Data Structure", "Hash Table"]
 description: "Python dict의 Compact Hash Table 구조, 2/3 적재율 기반 확장 트리거, 2의 거듭제곱 크기 계산 및 리해싱·더미 엔트리 정리 방식 정리"
 tags: ["Python", "dict", "Hash Table", "CPython", "Memory"]
+tested: false
 ---
 
 Python의 `dict`는 해시 테이블(Hash Table)을 기반으로 키-값 쌍을 저장하며, 충돌 해결 방식으로 오픈 어드레싱(Open Addressing)을 사용한다. 삽입이 누적되어 내부 슬롯의 가용 공간이 기준치 이하로 떨어지면, 더 큰 해시 테이블을 새로 할당하고 기존 엔트리를 재배치(Rehashing)하여 평균 $O(1)$의 조회·삽입 성능을 유지한다.

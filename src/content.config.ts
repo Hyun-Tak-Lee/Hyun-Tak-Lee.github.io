@@ -54,6 +54,7 @@ export const postSchema = z.object({
   pubDate: z.date(),
   description: z.string().optional(),
   tags: z.array(z.string()).optional(),
+  tested: z.boolean().optional(),
   image: z
     .object({
       url: z.url(),
