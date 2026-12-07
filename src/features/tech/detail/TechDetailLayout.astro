@@ -113,7 +113,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
     <!-- Supporting Pane (PC Expanded Only) -->
     <aside
-      aria-label="기술 문서 목차 및 정보"
+      aria-label={`${sectionLabel} 문서 목차 및 정보`}
       class="hidden expanded:flex flex-col gap-6 sticky top-[calc(var(--spacing-header)+2rem)]">
       {tocHeadings.length > 0 && (
         <div class="p-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism">
