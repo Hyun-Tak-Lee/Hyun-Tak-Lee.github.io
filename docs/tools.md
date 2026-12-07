@@ -6,7 +6,7 @@
 
 - **위치**: `src/content/tools/**/*.{md,mdx}` (`src/content.config.ts`의 `toolsSchema` 적용, 하위 폴더를 나누어도 URL은 `/tools/<파일명>`으로 유지)
 - **필수 필드**: `title`, `pubDate`, `category`
-- **선택 필드**: `kind`, `sub_category`, `description`, `tags`, `image`
+- **선택 필드**: `kind`, `sub_category`, `description`, `tags`, `tested` (`true`: 테스트 완료, `false`: 테스트 미완료), `image`
 
 ## 2. 파일 및 게시글 네이밍
 

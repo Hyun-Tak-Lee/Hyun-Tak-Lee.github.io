@@ -6,6 +6,7 @@ category: "Backend"
 sub_category: ["Celery", "Python", "Concurrency"]
 description: "Celery의 Hard Time Limit이 초과되면 워커 자식 프로세스가 강제 종료되고 새 프로세스로 교체되어 메모리 내 전역 변수와 상태가 모두 초기화되는 동작 정리"
 tags: ["Celery", "Python", "Timeout", "Process", "Worker"]
+tested: false
 ---
 
 Celery에서 태스크에 Hard Time Limit(`time_limit` 또는 `task_time_limit`)을 설정한 상태에서 실행 시간이 제한을 초과하면, Celery는 해당 태스크를 실행 중이던 워커 자식 프로세스를 강제 종료한다. 이후 워커 풀은 새 자식 프로세스를 생성해 대체하므로, 기존 프로세스 메모리에 유지되던 전역 변수, 싱글턴 인스턴스, 인메모리 캐시 등 런타임 상태가 모두 초기화된다.

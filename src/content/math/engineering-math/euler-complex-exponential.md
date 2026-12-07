@@ -5,6 +5,7 @@ category: "Engineering Math"
 sub_category: ["Calculus", "Fourier Transform"]
 description: "자연상수 e의 정의, 오일러 공식을 통한 복소평면 회전 해석, 푸리에 변환에서의 e^(-jωt) 역할 및 미적분의 대수적 변환 원리"
 tags: ["자연상수 e", "복소지수함수", "오일러 공식", "푸리에 변환", "신호 처리"]
+tested: false
 ---
 
 자연상수 $e$와 복소지수함수 $e^{j\omega t}$는 미적분 연산의 구조적 단순화와 주파수 영역 해석을 가능하게 하는 신호 처리 및 공학 수학의 핵심 기반이다.

@@ -6,6 +6,7 @@ category: "Frontend"
 sub_category: ["Framework", "Architecture"]
 description: "Zero JS 사전 렌더링, 정적 HTML 배포, 부분 하이드레이션 및 검색 엔진 최적화 중심의 Astro 도입 배경"
 tags: ["Astro", "SSG", "SEO", "Performance"]
+tested: false
 ---
 
 Astro는 정적 콘텐츠 중심 웹사이트 구축에 특화된 웹 프레임워크로, 불필요한 JavaScript 실행을 최소화하고 검색 엔진 친화적인 정적 HTML을 생성하는 데 목적을 둔다.

@@ -60,6 +60,7 @@ function buildSearchText(item: PostDirectoryItem): string {
     item.data.category,
     ...(item.data.sub_category ?? []),
     ...(item.data.tags ?? []),
+    item.data.tested === true ? "테스트 완료" : item.data.tested === false ? "테스트 미완료" : "",
   ]
     .join(" ")
     .toLowerCase();
@@ -271,6 +272,17 @@ function buildSearchText(item: PostDirectoryItem): string {
                           {item.hasArchitecture && (
                             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full font-mono bg-accent/10 text-accent border border-accent/20">
                               아키텍처
+                            </span>
+                          )}
+                          {typeof item.data.tested === "boolean" && (
+                            <span
+                              class:list={[
+                                "text-xs font-bold px-2.5 py-0.5 rounded-full font-mono border",
+                                item.data.tested
+                                  ? "bg-accent/10 text-accent border-accent/20"
+                                  : "bg-glass-bg text-text-muted border-glass-border",
+                              ]}>
+                              {item.data.tested ? "테스트 완료" : "테스트 미완료"}
                             </span>
                           )}
                         </div>

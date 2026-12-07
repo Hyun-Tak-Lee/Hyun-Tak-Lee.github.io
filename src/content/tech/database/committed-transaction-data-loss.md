@@ -6,6 +6,7 @@ category: "Database"
 sub_category: ["Transaction", "Architecture"]
 description: "비동기 복제와 디스크 플러시 지연에 따른 지속성(Durability) 한계, 그리고 격리성(Isolation) 부재로 인한 갱신 손실 등 커밋된 데이터가 유실되는 주요 메커니즘"
 tags: ["Database", "Transaction", "ACID", "Durability", "Isolation", "Replication"]
+tested: false
 ---
 
 데이터베이스 트랜잭션의 `COMMIT` 성공은 ACID의 지속성(Durability)에 따라 변경 사항이 영구 반영되었음을 의미한다. 그러나 분산 복제 구조나 스토리지 계층의 성능 최적화로 인해 지속성 보장이 깨질 수 있으며, 동시성 제어와 격리성(Isolation)이 충분하지 않은 경우에도 커밋된 변경 사항이 논리적으로 손실될 수 있다.

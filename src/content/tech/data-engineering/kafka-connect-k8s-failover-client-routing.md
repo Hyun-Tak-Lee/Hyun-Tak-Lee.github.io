@@ -6,6 +6,7 @@ category: "Data Engineering"
 sub_category: ["Kafka", "Kafka Connect", "Kubernetes"]
 description: "3노드 K8s 클러스터에서 노드 비정상 종료 시 Kafka 브로커와 Kafka Connect 파티션 상태를 함께 검증해 모두 정상인 파티션으로만 전송하는 클라이언트 측 문제 해결 방식 정리"
 tags: ["Kafka", "Kafka Connect", "Kubernetes", "Failover", "Partitioner"]
+tested: false
 ---
 
 Kubernetes(K8s) 클러스터의 3개 노드에 Kafka 브로커와 Kafka Connect 워커가 분산 배치되어 운영될 때, 노드 1대가 커널 패닉이나 전원 차단 등으로 비정상 종료되면 K8s의 노드 장애 감지 및 파드 축출(Eviction), Kafka 리밸런싱이 완료될 때까지 데이터 전송 지연이 발생할 수 있다. 이를 방지하기 위해 클라이언트(Producer) 측에서 **Kafka 브로커의 파티션 상태**와 **Kafka Connect의 파티션 처리 상태**를 동시에 확인해, 두 조건이 모두 정상인 파티션으로만 데이터를 라우팅하는 방식을 적용할 수 있다.
