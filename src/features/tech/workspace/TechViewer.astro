@@ -11,7 +11,7 @@ interface Props {
 const { items, activeId } = Astro.props;
 ---
 
-<main
+<div
   id="tech-content-viewer"
   class="p-5 medium:p-8 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism min-h-[60svh]">
   {items.map((item) => {
@@ -106,4 +106,4 @@ const { items, activeId } = Astro.props;
       </article>
     );
   })}
-</main>
+</div>

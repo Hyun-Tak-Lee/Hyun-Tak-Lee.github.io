@@ -77,6 +77,9 @@
     color-mix(in srgb, var(--palette-white) 12%, transparent)
   );
 
+  /* Scrim (모달·드로어 배경 오버레이) */
+  --color-scrim: color-mix(in srgb, var(--palette-black) 60%, transparent);
+
   /* Selection */
   --color-selection-bg: light-dark(var(--palette-blue-150), var(--palette-blue-900));
   --color-selection-text: var(--color-brand);
