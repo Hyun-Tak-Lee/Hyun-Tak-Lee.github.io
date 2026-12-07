@@ -1,0 +1,26 @@
+---
+import { render } from "astro:content";
+import TechDetailLayout from "@features/tech/detail/TechDetailLayout.astro";
+import { getSortedToolPosts } from "@features/tools/queries";
+
+export async function getStaticPaths() {
+  const toolPosts = await getSortedToolPosts();
+  return toolPosts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<TechDetailLayout
+  sectionLabel="도구"
+  backHref="/tools"
+  backLabel="도구 목록으로 돌아가기"
+  tagsTitle="태그"
+  data={post.data}
+  headings={headings}
+  Content={Content}
+/>

@@ -15,4 +15,5 @@
 - **도메인별 가이드**:
   - Project: `docs/project.md`
   - Tech: `docs/tech.md`
+  - Tools: `docs/tools.md`
   - Math: `docs/math.md`
