@@ -1,6 +1,6 @@
 # 포스트 작성 가이드
 
-`src/content/tech/`, `src/content/math/`, `src/content/projects/` 하위 포스트를 작성·수정할 때 적용하는 공통 기준이다. 도메인별 세부 경로·네이밍 규칙은 각 도메인 문서(`docs/tech.md`, `docs/math.md`, `docs/project.md`)를 함께 참조한다.
+`src/content/tech/`, `src/content/tools/`, `src/content/math/`, `src/content/projects/` 하위 포스트를 작성·수정할 때 적용하는 공통 기준이다. 도메인별 세부 경로·네이밍 규칙은 각 도메인 문서(`docs/tech.md`, `docs/tools.md`, `docs/math.md`, `docs/project.md`)를 함께 참조한다.
 
 ## 1. 파일·게시글 네이밍 규칙
 

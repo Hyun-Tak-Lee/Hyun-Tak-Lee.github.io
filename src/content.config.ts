@@ -67,11 +67,13 @@ export const projectSchema = postSchema.extend({
 });
 
 export const techSchema = postSchema;
+export const toolsSchema = postSchema;
 export const mathSchema = postSchema;
 
 export type PostData = z.infer<typeof postSchema>;
 export type ProjectData = z.infer<typeof projectSchema>;
 export type TechData = z.infer<typeof techSchema>;
+export type ToolsData = z.infer<typeof toolsSchema>;
 export type MathData = z.infer<typeof mathSchema>;
 
 const normalizeContentId = ({ entry }: { entry: string }) =>
@@ -112,6 +114,15 @@ const techCollection = defineCollection({
   schema: techSchema,
 });
 
+const toolsCollection = defineCollection({
+  loader: glob({
+    pattern: "**/[^_]*.{md,mdx}",
+    base: "./src/content/tools",
+    generateId: normalizeFlatContentId,
+  }),
+  schema: toolsSchema,
+});
+
 const mathCollection = defineCollection({
   loader: glob({
     pattern: "**/[^_]*.{md,mdx}",
@@ -125,5 +136,6 @@ export const collections = {
   projects: projectsCollection,
   projectArchitectures: projectArchitecturesCollection,
   tech: techCollection,
+  tools: toolsCollection,
   math: mathCollection,
 };

@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PostDirectory from "@components/PostDirectory.astro";
+import { getSortedToolPosts } from "@features/tools/queries";
+
+const toolPosts = await getSortedToolPosts();
+const items = toolPosts.map((post) => ({
+  id: post.id,
+  data: post.data,
+}));
+---
+
+<BaseLayout title="도구 | Hyun-Tak Lee">
+  <PostDirectory
+    title="도구"
+    badge="TOOLS"
+    subtitle="도구 설치·설정 및 사용법 정리"
+    basePath="/tools"
+    emptyMessage="등록된 도구 문서가 없습니다."
+    items={items}
+  />
+</BaseLayout>
