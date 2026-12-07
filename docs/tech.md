@@ -4,7 +4,7 @@
 
 ## 1. 콘텐츠 위치 및 Frontmatter 스키마
 
-- **위치**: `src/content/tech/*.{md,mdx}` (`src/content.config.ts`의 `techSchema` 적용)
+- **위치**: `src/content/tech/**/*.{md,mdx}` (`src/content.config.ts`의 `techSchema` 적용, 하위 폴더를 나누어도 URL은 `/tech/<파일명>`으로 유지)
 - **필수 필드**: `title`, `pubDate`, `category`
 - **선택 필드**: `kind`, `sub_category`, `description`, `tags`, `image`
 

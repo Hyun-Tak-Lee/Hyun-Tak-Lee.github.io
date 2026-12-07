@@ -80,6 +80,11 @@ const normalizeContentId = ({ entry }: { entry: string }) =>
     .replace(/\/index\.(md|mdx)$/, "")
     .replace(/\.(md|mdx)$/, "");
 
+const normalizeFlatContentId = ({ entry }: { entry: string }) => {
+  const normalized = normalizeContentId({ entry });
+  return normalized.split("/").pop() ?? normalized;
+};
+
 const projectsCollection = defineCollection({
   loader: glob({
     pattern: "**/[^_]*.{md,mdx}",
@@ -102,7 +107,7 @@ const techCollection = defineCollection({
   loader: glob({
     pattern: "**/[^_]*.{md,mdx}",
     base: "./src/content/tech",
-    generateId: normalizeContentId,
+    generateId: normalizeFlatContentId,
   }),
   schema: techSchema,
 });
@@ -111,7 +116,7 @@ const mathCollection = defineCollection({
   loader: glob({
     pattern: "**/[^_]*.{md,mdx}",
     base: "./src/content/math",
-    generateId: normalizeContentId,
+    generateId: normalizeFlatContentId,
   }),
   schema: mathSchema,
 });
