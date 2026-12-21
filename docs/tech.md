@@ -25,6 +25,7 @@
 - `Backend`: 서버 애플리케이션·런타임·동시성 기술
 - `Database`: 데이터 저장소·인메모리 DB·트랜잭션 기술
 - `Data Engineering`: 데이터 파이프라인·스트리밍 기술
+- `Software Design`: 소프트웨어 설계 원칙·패턴·계약·아키텍처
 
 ## 4. `sub_category` 지정 방식
 
