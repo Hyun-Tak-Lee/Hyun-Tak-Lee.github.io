@@ -26,6 +26,7 @@
 - `Database`: 데이터 저장소·인메모리 DB·트랜잭션 기술
 - `Data Engineering`: 데이터 파이프라인·스트리밍 기술
 - `Software Design`: 소프트웨어 설계 원칙·패턴·계약·아키텍처
+- `Machine Learning`: 머신러닝·과학적 머신러닝·수치 최적화 기술
 
 ## 4. `sub_category` 지정 방식
 
