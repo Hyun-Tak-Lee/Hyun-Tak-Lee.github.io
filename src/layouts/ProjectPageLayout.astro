@@ -1,0 +1,114 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ArrowLeftIcon from "@components/icons/ArrowLeftIcon.astro";
+import { PROJECT_STATUS_LABEL, type ProjectEntry } from "@data/projects";
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+const hasLinks = Boolean(project.demoUrl || project.repoUrl);
+---
+
+<BaseLayout
+  title={`${project.title} | Hyun-Tak Lee`}
+  description={project.summary}
+  image={project.thumbnail?.url}
+  type="article">
+  <div class="space-y-8">
+    <header class="p-6 medium:p-8 expanded:p-10 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded-full bg-brand-muted border border-brand/25 text-brand font-bold uppercase tracking-wider">
+            {project.category}
+          </span>
+          {project.status && (
+            <span class="px-2.5 py-1 rounded-full bg-accent/10 border border-accent/25 text-accent font-bold">
+              {PROJECT_STATUS_LABEL[project.status]}
+            </span>
+          )}
+          {project.period && (
+            <span class="px-2.5 py-1 rounded-full bg-glass-bg border border-glass-border text-text-muted">
+              {project.period}
+            </span>
+          )}
+          {project.role && (
+            <span class="px-2.5 py-1 rounded-full bg-glass-bg border border-glass-border text-text-muted">
+              {project.role}
+            </span>
+          )}
+        </div>
+
+        {hasLinks && (
+          <div class="flex flex-wrap items-center gap-2">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-12 px-4 rounded-2xl bg-brand text-on-brand font-bold text-xs inline-flex items-center gap-1.5 hover:bg-brand-hover transition-colors">
+                <span>Live Demo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-12 px-4 rounded-2xl bg-glass-bg hover:bg-glass-bg-hover border border-glass-border text-text-primary hover:text-brand font-semibold text-xs inline-flex items-center gap-1.5 transition-colors">
+                <span>Repository</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div class="space-y-3">
+        <h1 class="text-2xl medium:text-4xl expanded:text-5xl font-extrabold tracking-tight leading-tight">
+          {project.title}
+        </h1>
+        <p class="text-sm medium:text-base expanded:text-lg text-text-muted leading-relaxed max-w-4xl">
+          {project.summary}
+        </p>
+      </div>
+
+      {project.highlights && project.highlights.length > 0 && (
+        <ul class="grid grid-cols-1 medium:grid-cols-2 gap-2.5 pt-1">
+          {project.highlights.map((item) => (
+            <li class="px-4 py-3 rounded-2xl bg-glass-bg border border-glass-border text-xs medium:text-sm text-text-primary leading-relaxed flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {project.tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5 pt-2">
+          {project.tags.map((tag) => (
+            <span class="px-2.5 py-1 rounded-xl bg-brand-soft border border-brand/15 text-xs font-mono font-medium text-brand">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <!-- 프로젝트별 커스텀 HTML + JS 인터랙티브 스테이지 -->
+    <section aria-label={`${project.title} 인터랙티브 콘텐츠`} class="space-y-6">
+      <slot />
+    </section>
+
+    <div class="pt-4">
+      <a
+        href="/projects"
+        class="min-h-12 inline-flex items-center text-sm medium:text-base font-bold text-brand hover:underline">
+        <ArrowLeftIcon class="h-5 w-5 mr-2 shrink-0" />
+        프로젝트 목록으로 돌아가기
+      </a>
+    </div>
+  </div>
+</BaseLayout>

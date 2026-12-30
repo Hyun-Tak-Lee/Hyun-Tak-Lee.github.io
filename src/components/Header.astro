@@ -10,11 +10,11 @@ const { currentPath = Astro.url.pathname } = Astro.props;
 const navItems = [
   { name: "Home", href: "/" },
   { name: "Projects", href: "/projects" },
-  { name: "Tech", href: "/tech" },
-  { name: "Tools", href: "/tools" },
-  { name: "Math", href: "/math" },
   { name: "Contact", href: "/contact" },
 ] as const;
+
+const NOTES_ARCHIVE_URL = "https://notes-archive.note-box.workers.dev";
+const GITHUB_URL = "https://github.com/Hyun-Tak-Lee";
 
 function isActive(href: string, path: string): boolean {
   if (href === "/") return path === "/";
@@ -22,12 +22,10 @@ function isActive(href: string, path: string): boolean {
 }
 ---
 
-<!-- Google Web Standard Top Header: 2-tier Fixed Tabs below Expanded, 1-tier Inline Bar on Expanded -->
 <header
   id="main-header"
   class="fixed top-0 left-0 right-0 z-40 bg-surface-nav backdrop-blur-xl border-b border-glass-border">
   <div class="max-w-page mx-auto px-4 medium:px-8 large:px-12">
-    <!-- Top Row: Brand Logo + Desktop Primary Tabs + GitHub Action -->
     <div class="h-14 expanded:h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-8 min-w-0 h-full">
         <a
@@ -38,7 +36,6 @@ function isActive(href: string, path: string): boolean {
           </span>
         </a>
 
-        <!-- PC Primary Navigation Tabs (Inline on Expanded) -->
         <nav aria-label="주 메뉴" class="hidden expanded:flex items-center h-full gap-1">
           {navItems.map((item) => {
             const active = isActive(item.href, currentPath);
@@ -55,7 +52,7 @@ function isActive(href: string, path: string): boolean {
                 {item.name}
                 {active && (
                   <span
-                    class="absolute bottom-0 left-3 right-3 h-0.75 rounded-t-full bg-brand"
+                    class="absolute bottom-0 left-3 right-3 h-1 rounded-t-full bg-brand"
                     aria-hidden="true"
                   />
                 )}
@@ -65,22 +62,32 @@ function isActive(href: string, path: string): boolean {
         </nav>
       </div>
 
-      <!-- Right Action: GitHub Profile -->
-      <a
-        href="https://github.com/Hyun-Tak-Lee"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub 프로필 열기"
-        class="min-h-12 min-w-12 px-3 justify-center inline-flex items-center gap-2 rounded-full hover:bg-glass-bg-hover text-text-muted hover:text-brand transition-colors text-sm font-medium shrink-0">
-        <GitHubIcon class="w-5 h-5" />
-        <span class="hidden medium:inline">GitHub</span>
-      </a>
+      <div class="flex items-center gap-1 shrink-0">
+        <a
+          href={NOTES_ARCHIVE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Notes Archive 열기"
+          class="min-h-12 px-3 inline-flex items-center gap-1.5 rounded-full hover:bg-glass-bg-hover text-text-muted hover:text-brand transition-colors text-xs medium:text-sm font-semibold shrink-0">
+          <span>Notes</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub 프로필 열기"
+          class="min-h-12 min-w-12 px-3 justify-center inline-flex items-center gap-2 rounded-full hover:bg-glass-bg-hover text-text-muted hover:text-brand transition-colors text-sm font-medium shrink-0">
+          <GitHubIcon class="w-5 h-5" />
+          <span class="hidden medium:inline">GitHub</span>
+        </a>
+      </div>
     </div>
 
-    <!-- Mobile Primary Navigation Tabs (2nd Row below Expanded: 6 Equal-Width Fixed Tabs, No Hamburger) -->
     <nav
       aria-label="모바일 주 메뉴"
-      class="expanded:hidden grid grid-cols-6 border-t border-glass-border -mx-4 medium:-mx-8 px-1 medium:px-6">
+      class="expanded:hidden grid grid-cols-3 border-t border-glass-border -mx-4 medium:-mx-8 px-2 medium:px-6">
       {navItems.map((item) => {
         const active = isActive(item.href, currentPath);
         return (
@@ -88,7 +95,7 @@ function isActive(href: string, path: string): boolean {
             href={item.href}
             aria-current={active ? "page" : undefined}
             class:list={[
-              "relative h-12 inline-flex items-center justify-center text-xs medium:text-sm whitespace-nowrap tracking-tight transition-colors",
+              "relative h-12 inline-flex items-center justify-center text-sm tracking-tight transition-colors",
               active
                 ? "text-brand font-bold"
                 : "text-text-muted hover:text-text-primary font-medium",
@@ -96,7 +103,7 @@ function isActive(href: string, path: string): boolean {
             {item.name}
             {active && (
               <span
-                class="absolute bottom-0 left-2 right-2 medium:left-3 medium:right-3 h-0.75 rounded-t-full bg-brand"
+                class="absolute bottom-0 left-3 right-3 h-1 rounded-t-full bg-brand"
                 aria-hidden="true"
               />
             )}

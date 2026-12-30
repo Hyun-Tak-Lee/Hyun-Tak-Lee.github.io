@@ -1,6 +1,8 @@
 # Hyun-Tak-Lee.github.io
 
-기술 정리용 포트폴리오 웹사이트입니다.
+직접 설계하고 구현한 프로젝트를 개별 HTML + JS 페이지로 인터랙티브하게 소개하는 포트폴리오 웹사이트입니다.
+
+- **기술·학습 저장소 (Notes Archive)**: https://notes-archive.note-box.workers.dev
 
 ## fnm 환경 설정 (cmd.exe)
 

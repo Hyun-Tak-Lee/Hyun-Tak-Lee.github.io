@@ -1,0 +1,183 @@
+---
+import { getProjectCategories, PROJECT_STATUS_LABEL, type ProjectEntry } from "@data/projects";
+
+interface Props {
+  projects: ProjectEntry[];
+  notesArchiveUrl: string;
+}
+
+const { projects, notesArchiveUrl } = Astro.props;
+const categories = getProjectCategories(projects);
+---
+
+<section aria-labelledby="featured-projects-heading" class="space-y-6" data-home-projects>
+  <div class="flex flex-col medium:flex-row medium:items-end justify-between gap-4">
+    <div>
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand">PROJECTS</span>
+      <h2
+        id="featured-projects-heading"
+        class="text-2xl medium:text-3xl font-extrabold tracking-tight mt-1">
+        프로젝트
+      </h2>
+    </div>
+
+    {projects.length > 0 && (
+      <a
+        href="/projects"
+        class="min-h-12 px-4 rounded-2xl bg-brand-soft border border-brand/25 text-brand text-sm font-bold inline-flex items-center gap-2 hover:bg-brand-muted transition-colors self-start medium:self-auto">
+        <span>전체 프로젝트 보기</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+
+  {projects.length === 0 ? (
+    <div class="py-16 medium:py-20 px-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand/25 text-brand text-xs font-mono font-bold uppercase tracking-wider">
+        Coming Soon
+      </div>
+      <div class="space-y-2 max-w-lg mx-auto">
+        <h3 class="text-xl medium:text-2xl font-bold text-text-primary">
+          새로운 프로젝트를 준비 중입니다
+        </h3>
+        <p class="text-sm medium:text-base text-text-muted leading-relaxed">
+          기술·학습 노트는 별도 아카이브로 분리되었으며, 이 공간에는 직접 제작한 인터랙티브
+          프로젝트들이 순차적으로 올라올 예정입니다.
+        </p>
+      </div>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/projects"
+          class="min-h-12 px-5 rounded-2xl bg-brand text-on-brand font-bold text-sm inline-flex items-center gap-2 hover:bg-brand-hover transition-colors">
+          <span>프로젝트 페이지 보기</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={notesArchiveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-12 px-5 rounded-2xl bg-glass-bg hover:bg-glass-bg-hover border border-glass-border text-text-primary hover:text-brand font-semibold text-sm inline-flex items-center gap-2 transition-colors">
+          <span>Notes Archive 이동</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  ) : (
+    <div class="space-y-5">
+      {categories.length > 1 && (
+        <nav
+          aria-label="프로젝트 카테고리 필터"
+          class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-surface-container border border-glass-border shadow-neumorphism w-full medium:w-fit">
+          <button
+            type="button"
+            data-home-category="all"
+            aria-pressed="true"
+            class="home-cat-btn min-h-12 px-4 rounded-xl inline-flex items-center gap-2 text-sm font-bold bg-brand-soft text-brand border border-brand/25 transition-colors cursor-pointer">
+            <span>전체</span>
+            <span class="text-xs font-mono">{projects.length}</span>
+          </button>
+
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-home-category={cat.name}
+              aria-pressed="false"
+              class="home-cat-btn min-h-12 px-4 rounded-xl inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-text-primary hover:bg-glass-bg-hover border border-transparent transition-colors cursor-pointer">
+              <span>{cat.name}</span>
+              <span class="text-xs font-mono">{cat.count}</span>
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <div class="grid grid-cols-1 medium:grid-cols-2 large:grid-cols-3 gap-5">
+        {projects.map((project) => (
+          <a
+            href={project.href}
+            data-home-project-card
+            data-category={project.category}
+            class="group flex flex-col justify-between p-5 medium:p-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism hover:shadow-neumorphism-hover hover:-translate-y-0.5 transition-all duration-200">
+            <div class="space-y-3">
+              {project.thumbnail && (
+                <div class="rounded-2xl overflow-hidden border border-glass-border mb-1">
+                  <img
+                    src={project.thumbnail.url}
+                    alt={project.thumbnail.alt}
+                    loading="lazy"
+                    class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              )}
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-brand-muted text-brand border border-brand/20">
+                    {project.category}
+                  </span>
+                  {project.status && (
+                    <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">
+                      {PROJECT_STATUS_LABEL[project.status]}
+                    </span>
+                  )}
+                </div>
+
+                {project.period && (
+                  <span class="text-xs font-mono text-text-muted whitespace-nowrap">
+                    {project.period}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="text-lg medium:text-xl font-bold text-text-primary group-hover:text-brand transition-colors leading-snug">
+                {project.title}
+              </h3>
+
+              <p class="text-sm text-text-muted line-clamp-2 leading-relaxed">{project.summary}</p>
+            </div>
+
+            {project.tags.length > 0 && (
+              <div class="flex flex-wrap gap-1.5 pt-4 mt-4 border-t border-glass-border">
+                {project.tags.slice(0, 4).map((tag) => (
+                  <span class="text-xs px-2.5 py-0.5 rounded-md bg-brand-soft text-brand/85 border border-brand/10 font-mono">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-home-projects]").forEach((section) => {
+    const buttons = section.querySelectorAll<HTMLButtonElement>(".home-cat-btn");
+    const cards = section.querySelectorAll<HTMLElement>("[data-home-project-card]");
+    if (buttons.length === 0) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.homeCategory ?? "all";
+
+        buttons.forEach((item) => {
+          const isActive = item === btn;
+          item.setAttribute("aria-pressed", String(isActive));
+          item.classList.toggle("bg-brand-soft", isActive);
+          item.classList.toggle("text-brand", isActive);
+          item.classList.toggle("font-bold", isActive);
+          item.classList.toggle("border-brand/25", isActive);
+          item.classList.toggle("text-text-muted", !isActive);
+          item.classList.toggle("font-medium", !isActive);
+          item.classList.toggle("border-transparent", !isActive);
+        });
+
+        cards.forEach((card) => {
+          const matches = selected === "all" || card.dataset.category === selected;
+          card.classList.toggle("hidden", !matches);
+        });
+      });
+    });
+  });
+</script>

@@ -60,7 +60,7 @@
   --color-brand-soft: color-mix(in srgb, var(--color-brand) 5%, transparent);
   --color-on-brand: light-dark(var(--palette-white), var(--palette-slate-950));
 
-  /* Accent: Tech 컬렉션 구분 색상 */
+  /* Accent: 프로젝트 상태 강조 색상 */
   --color-accent: var(--palette-emerald-500);
 
   /* Glass */
