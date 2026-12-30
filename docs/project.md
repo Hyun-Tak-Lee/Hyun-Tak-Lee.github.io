@@ -12,7 +12,7 @@
 
 ## 2. `ProjectEntry` 필드
 
-- **필수**: `id`, `href` (예: `"/projects/my-app"`), `title`, `category`, `summary`, `tags`
+- **필수**: `id`, `href` (예: `"/projects/my-app"`), `type` (`"work" | "toy"`), `title`, `category`, `summary`, `tags`
 - **선택**: `period`, `role`, `status` (`"active" | "completed" | "archived"`), `highlights`, `demoUrl`, `repoUrl`, `thumbnail` (`{ url, alt }`)
 
 ## 3. 구현 원칙

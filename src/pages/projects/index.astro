@@ -1,16 +1,31 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import SearchIcon from "@components/icons/SearchIcon.astro";
-import { getProjectCategories, PROJECT_STATUS_LABEL, PROJECTS } from "@data/projects";
+import {
+  getProjectCategories,
+  getProjectsByType,
+  PROJECT_STATUS_LABEL,
+  PROJECT_TYPE_META,
+  PROJECTS,
+  type ProjectType,
+} from "@data/projects";
 
 const categories = getProjectCategories(PROJECTS);
+const typeOrder: ProjectType[] = ["work", "toy"];
+const sections = typeOrder.map((type) => ({
+  type,
+  ...PROJECT_TYPE_META[type],
+  items: getProjectsByType(type, PROJECTS),
+}));
+const workCount = sections[0].items.length;
+const toyCount = sections[1].items.length;
 const NOTES_ARCHIVE_URL = "https://notes-archive.note-box.workers.dev";
 const GITHUB_URL = "https://github.com/Hyun-Tak-Lee";
 ---
 
 <BaseLayout
   title="프로젝트 | Hyun-Tak Lee"
-  description="직접 제작한 인터랙티브 소프트웨어 프로젝트 목록입니다.">
+  description="업무 프로젝트와 Toy Project로 구분해 정리한 인터랙티브 소프트웨어 프로젝트 목록입니다.">
   <div class="space-y-6" data-projects-hub>
     <header class="p-6 medium:p-8 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism flex flex-col medium:flex-row medium:items-end justify-between gap-4">
       <div>
@@ -21,195 +36,250 @@ const GITHUB_URL = "https://github.com/Hyun-Tak-Lee";
           <span class="text-text-muted text-xs" aria-hidden="true">
             •
           </span>
-          <span class="text-xs font-mono text-text-muted">개별 구현 쇼케이스</span>
+          <span class="text-xs font-mono text-text-muted">업무 · Toy Project</span>
         </div>
         <h1 class="text-3xl medium:text-4xl expanded:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-brand to-brand-hover">
           프로젝트
         </h1>
       </div>
 
-      <div class="flex items-center gap-2 text-xs font-mono text-text-muted px-3.5 py-2.5 rounded-2xl bg-glass-bg border border-glass-border self-start medium:self-auto shrink-0">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-text-muted px-4 py-2.5 rounded-2xl bg-glass-bg border border-glass-border self-start medium:self-auto shrink-0">
         <span>
-          전체<strong class="text-brand font-bold">{PROJECTS.length}</strong>건
+          전체 <strong class="text-text-primary font-bold">{PROJECTS.length}</strong>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>
+          업무 <strong class="text-brand font-bold">{workCount}</strong>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>
+          Toy <strong class="text-brand font-bold">{toyCount}</strong>
         </span>
       </div>
     </header>
 
-    {PROJECTS.length === 0 ? (
-      <section
-        aria-label="프로젝트 준비 중 안내"
-        class="py-16 medium:py-24 px-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism text-center space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-soft border border-brand/25 text-brand text-xs font-mono font-bold uppercase tracking-wider">
-          Interactive Stage Ready
-        </div>
-        <div class="space-y-2 max-w-xl mx-auto">
-          <h2 class="text-xl medium:text-2xl font-bold text-text-primary">
-            새로운 프로젝트를 준비하고 있습니다
-          </h2>
-          <p class="text-sm medium:text-base text-text-muted leading-relaxed">
-            앞으로 진행하는 프로젝트마다 전용 인터랙티브 페이지가 이 공간에 순차적으로 공개됩니다.
-          </p>
-        </div>
-        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-h-12 px-5 rounded-2xl bg-brand text-on-brand font-bold text-sm inline-flex items-center gap-2 hover:bg-brand-hover transition-colors">
-            <span>GitHub 방문</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href={NOTES_ARCHIVE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="min-h-12 px-5 rounded-2xl bg-glass-bg hover:bg-glass-bg-hover border border-glass-border text-text-primary hover:text-brand font-semibold text-sm inline-flex items-center gap-2 transition-colors">
-            <span>Notes Archive 보기</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-    ) : (
-      <div class="space-y-6">
-        <!-- 검색 및 카테고리 필터 바 -->
-        <div class="p-4 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism flex flex-col expanded:flex-row expanded:items-center justify-between gap-4">
-          <nav aria-label="프로젝트 카테고리 필터" class="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              data-hub-category="all"
-              aria-pressed="true"
-              class="hub-cat-btn min-h-12 px-4 rounded-2xl inline-flex items-center gap-2 text-sm font-bold bg-brand-soft text-brand border border-brand/25 transition-colors cursor-pointer">
-              <span>전체</span>
-              <span class="text-xs font-mono">{PROJECTS.length}</span>
-            </button>
+    <!-- 프로젝트 구분 탭 (전체 / 업무 프로젝트 / Toy Project) -->
+    <div class="p-4 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism flex flex-col expanded:flex-row expanded:items-center justify-between gap-4">
+      <nav aria-label="프로젝트 구분 필터" class="flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          data-hub-type="all"
+          aria-pressed="true"
+          class="hub-type-btn min-h-12 px-4 rounded-2xl inline-flex items-center gap-2 text-sm font-bold bg-brand-soft text-brand border border-brand/25 transition-colors cursor-pointer">
+          <span>전체</span>
+          <span class="text-xs font-mono">{PROJECTS.length}</span>
+        </button>
 
-            {categories.map((cat) => (
-              <button
-                type="button"
-                data-hub-category={cat.name}
-                aria-pressed="false"
-                class="hub-cat-btn min-h-12 px-4 rounded-2xl inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-text-primary hover:bg-glass-bg-hover border border-transparent transition-colors cursor-pointer">
-                <span>{cat.name}</span>
-                <span class="text-xs font-mono">{cat.count}</span>
-              </button>
-            ))}
-          </nav>
+        {sections.map((section) => (
+          <button
+            type="button"
+            data-hub-type={section.type}
+            aria-pressed="false"
+            class="hub-type-btn min-h-12 px-4 rounded-2xl inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-text-primary hover:bg-glass-bg-hover border border-transparent transition-colors cursor-pointer">
+            <span>{section.label}</span>
+            <span class="text-xs font-mono">{section.items.length}</span>
+          </button>
+        ))}
+      </nav>
 
-          <div class="relative w-full expanded:w-72 shrink-0">
-            <SearchIcon class="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              data-hub-search
-              placeholder="프로젝트명, 태그 검색..."
-              aria-label="프로젝트 검색"
-              class="w-full min-h-12 pl-10 pr-4 rounded-2xl bg-glass-bg border border-glass-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand transition-colors"
-            />
+      {PROJECTS.length > 0 && (
+        <div class="relative w-full expanded:w-72 shrink-0">
+          <SearchIcon class="w-4 h-4 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="search"
+            data-hub-search
+            placeholder="프로젝트명, 태그 검색..."
+            aria-label="프로젝트 검색"
+            class="w-full min-h-12 pl-10 pr-4 rounded-2xl bg-glass-bg border border-glass-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand transition-colors"
+          />
+        </div>
+      )}
+    </div>
+
+    {categories.length > 1 && (
+      <nav
+        aria-label="프로젝트 카테고리 필터"
+        class="flex flex-wrap items-center gap-1.5 p-2 rounded-2xl bg-surface-container border border-glass-border shadow-neumorphism w-full medium:w-fit">
+        <button
+          type="button"
+          data-hub-category="all"
+          aria-pressed="true"
+          class="hub-cat-btn min-h-12 px-4 rounded-xl inline-flex items-center gap-2 text-sm font-bold bg-brand-soft text-brand border border-brand/25 transition-colors cursor-pointer">
+          <span>전체 카테고리</span>
+          <span class="text-xs font-mono">{PROJECTS.length}</span>
+        </button>
+
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-hub-category={cat.name}
+            aria-pressed="false"
+            class="hub-cat-btn min-h-12 px-4 rounded-xl inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-text-primary hover:bg-glass-bg-hover border border-transparent transition-colors cursor-pointer">
+            <span>{cat.name}</span>
+            <span class="text-xs font-mono">{cat.count}</span>
+          </button>
+        ))}
+      </nav>
+    )}
+
+    <div
+      data-hub-empty
+      class="hidden py-16 px-4 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism text-center text-sm text-text-muted">
+      조건에 일치하는 프로젝트가 없습니다.
+    </div>
+
+    <div class="space-y-10">
+      {sections.map((section) => (
+        <section
+          aria-labelledby={`projects-section-${section.type}`}
+          data-hub-section={section.type}
+          class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-glass-border">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand">
+                {section.eyebrow}
+              </span>
+              <h2
+                id={`projects-section-${section.type}`}
+                class="text-xl medium:text-2xl font-extrabold text-text-primary mt-0.5 flex items-center gap-2">
+                <span>{section.label}</span>
+                <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-glass-bg border border-glass-border text-text-muted">
+                  {section.items.length}
+                </span>
+              </h2>
+            </div>
+            <p class="text-xs medium:text-sm text-text-muted">{section.description}</p>
           </div>
-        </div>
 
-        <div
-          data-hub-empty
-          class="hidden py-16 px-4 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism text-center text-sm text-text-muted">
-          조건에 일치하는 프로젝트가 없습니다.
-        </div>
+          {section.items.length === 0 ? (
+            <div class="py-12 px-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism text-center space-y-2">
+              <p class="text-sm medium:text-base font-semibold text-text-primary">
+                {section.emptyMessage}
+              </p>
+              <p class="text-xs medium:text-sm text-text-muted">{section.description}</p>
+            </div>
+          ) : (
+            <div class="grid grid-cols-1 medium:grid-cols-2 large:grid-cols-3 gap-5">
+              {section.items.map((project) => {
+                const searchText = [
+                  project.title,
+                  section.label,
+                  project.category,
+                  project.summary,
+                  project.role ?? "",
+                  ...project.tags,
+                ]
+                  .join(" ")
+                  .toLowerCase();
 
-        <!-- 프로젝트 카드 그리드 -->
-        <div class="grid grid-cols-1 medium:grid-cols-2 large:grid-cols-3 gap-5">
-          {PROJECTS.map((project) => {
-            const searchText = [
-              project.title,
-              project.category,
-              project.summary,
-              project.role ?? "",
-              ...project.tags,
-            ]
-              .join(" ")
-              .toLowerCase();
+                return (
+                  <article
+                    data-hub-card
+                    data-type={project.type}
+                    data-category={project.category}
+                    data-search-text={searchText}
+                    class="group flex flex-col justify-between p-5 medium:p-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism hover:shadow-neumorphism-hover hover:-translate-y-0.5 transition-all duration-200">
+                    <a href={project.href} class="block space-y-3 flex-1">
+                      {project.thumbnail && (
+                        <div class="rounded-2xl overflow-hidden border border-glass-border mb-1">
+                          <img
+                            src={project.thumbnail.url}
+                            alt={project.thumbnail.alt}
+                            loading="lazy"
+                            class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                      )}
 
-            return (
-              <article
-                data-hub-card
-                data-category={project.category}
-                data-search-text={searchText}
-                class="group flex flex-col justify-between p-5 medium:p-6 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism hover:shadow-neumorphism-hover hover:-translate-y-0.5 transition-all duration-200">
-                <a href={project.href} class="block space-y-3 flex-1">
-                  {project.thumbnail && (
-                    <div class="rounded-2xl overflow-hidden border border-glass-border mb-1">
-                      <img
-                        src={project.thumbnail.url}
-                        alt={project.thumbnail.alt}
-                        loading="lazy"
-                        class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                  )}
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-brand-muted text-brand border border-brand/20">
+                            {project.category}
+                          </span>
+                          {project.status && (
+                            <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">
+                              {PROJECT_STATUS_LABEL[project.status]}
+                            </span>
+                          )}
+                        </div>
 
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-brand-muted text-brand border border-brand/20">
-                        {project.category}
-                      </span>
-                      {project.status && (
-                        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">
-                          {PROJECT_STATUS_LABEL[project.status]}
-                        </span>
+                        {project.period && (
+                          <span class="text-xs font-mono text-text-muted">{project.period}</span>
+                        )}
+                      </div>
+
+                      <h3 class="text-lg medium:text-xl font-bold text-text-primary group-hover:text-brand transition-colors leading-snug">
+                        {project.title}
+                      </h3>
+
+                      <p class="text-sm text-text-muted line-clamp-3 leading-relaxed">
+                        {project.summary}
+                      </p>
+                    </a>
+
+                    <div class="pt-4 mt-4 border-t border-glass-border space-y-3">
+                      {project.tags.length > 0 && (
+                        <div class="flex flex-wrap gap-1.5">
+                          {project.tags.slice(0, 5).map((tag) => (
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-brand-soft text-brand/85 border border-brand/10 font-mono">
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {(project.demoUrl || project.repoUrl) && (
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                          {project.demoUrl && (
+                            <a
+                              href={project.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="min-h-12 px-3.5 rounded-xl bg-brand text-on-brand text-xs font-bold inline-flex items-center gap-1 hover:bg-brand-hover transition-colors">
+                              <span>Demo</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                          {project.repoUrl && (
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="min-h-12 px-3.5 rounded-xl bg-glass-bg hover:bg-glass-bg-hover border border-glass-border text-text-primary hover:text-brand text-xs font-semibold inline-flex items-center gap-1 transition-colors">
+                              <span>Repo</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
 
-                    {project.period && (
-                      <span class="text-xs font-mono text-text-muted">{project.period}</span>
-                    )}
-                  </div>
-
-                  <h2 class="text-lg medium:text-xl font-bold text-text-primary group-hover:text-brand transition-colors leading-snug">
-                    {project.title}
-                  </h2>
-
-                  <p class="text-sm text-text-muted line-clamp-3 leading-relaxed">
-                    {project.summary}
-                  </p>
-                </a>
-
-                <div class="pt-4 mt-4 border-t border-glass-border space-y-3">
-                  {project.tags.length > 0 && (
-                    <div class="flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 5).map((tag) => (
-                        <span class="text-xs px-2.5 py-0.5 rounded-md bg-brand-soft text-brand/85 border border-brand/10 font-mono">
-                          #{tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {(project.demoUrl || project.repoUrl) && (
-                    <div class="flex flex-wrap items-center gap-2 pt-1">
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="min-h-12 px-3.5 rounded-xl bg-brand text-on-brand text-xs font-bold inline-flex items-center gap-1 hover:bg-brand-hover transition-colors">
-                          <span>Demo</span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="min-h-12 px-3.5 rounded-xl bg-glass-bg hover:bg-glass-bg-hover border border-glass-border text-text-primary hover:text-brand text-xs font-semibold inline-flex items-center gap-1 transition-colors">
-                          <span>Repo</span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+    {PROJECTS.length === 0 && (
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-12 px-5 rounded-2xl bg-brand text-on-brand font-bold text-sm inline-flex items-center gap-2 hover:bg-brand-hover transition-colors">
+          <span>GitHub 방문</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={NOTES_ARCHIVE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-12 px-5 rounded-2xl bg-glass-bg hover:bg-glass-bg-hover border border-glass-border text-text-primary hover:text-brand font-semibold text-sm inline-flex items-center gap-2 transition-colors">
+          <span>Notes Archive 보기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     )}
   </div>
@@ -217,41 +287,95 @@ const GITHUB_URL = "https://github.com/Hyun-Tak-Lee";
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-projects-hub]").forEach((hub) => {
-    const buttons = hub.querySelectorAll<HTMLButtonElement>(".hub-cat-btn");
+    const typeButtons = hub.querySelectorAll<HTMLButtonElement>(".hub-type-btn");
+    const catButtons = hub.querySelectorAll<HTMLButtonElement>(".hub-cat-btn");
     const searchInput = hub.querySelector<HTMLInputElement>("[data-hub-search]");
+    const sections = hub.querySelectorAll<HTMLElement>("[data-hub-section]");
     const cards = hub.querySelectorAll<HTMLElement>("[data-hub-card]");
     const emptyEl = hub.querySelector<HTMLElement>("[data-hub-empty]");
-    if (cards.length === 0) return;
 
+    const params = new URLSearchParams(window.location.search);
+    const initialType = params.get("type");
+    let activeType = initialType === "work" || initialType === "toy" ? initialType : "all";
     let activeCategory = "all";
     let query = "";
 
-    const applyFilters = () => {
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const matchesCat = activeCategory === "all" || card.dataset.category === activeCategory;
-        const matchesQuery = !query || (card.dataset.searchText ?? "").includes(query);
-        const visible = matchesCat && matchesQuery;
-        card.classList.toggle("hidden", !visible);
-        if (visible) visibleCount++;
+    const setActiveButton = (
+      group: NodeListOf<HTMLButtonElement>,
+      selectedBtn: HTMLButtonElement,
+    ) => {
+      group.forEach((item) => {
+        const isActive = item === selectedBtn;
+        item.setAttribute("aria-pressed", String(isActive));
+        item.classList.toggle("bg-brand-soft", isActive);
+        item.classList.toggle("text-brand", isActive);
+        item.classList.toggle("font-bold", isActive);
+        item.classList.toggle("border-brand/25", isActive);
+        item.classList.toggle("text-text-muted", !isActive);
+        item.classList.toggle("font-medium", !isActive);
+        item.classList.toggle("border-transparent", !isActive);
       });
-      emptyEl?.classList.toggle("hidden", visibleCount > 0);
     };
 
-    buttons.forEach((btn) => {
+    const applyFilters = () => {
+      if (cards.length === 0) {
+        sections.forEach((section) => {
+          const sectionType = section.dataset.hubSection;
+          const visible = activeType === "all" || sectionType === activeType;
+          section.classList.toggle("hidden", !visible);
+        });
+        emptyEl?.classList.add("hidden");
+        return;
+      }
+
+      let totalVisible = 0;
+
+      sections.forEach((section) => {
+        const sectionType = section.dataset.hubSection;
+        const typeMatches = activeType === "all" || sectionType === activeType;
+        let sectionVisibleCount = 0;
+
+        section.querySelectorAll<HTMLElement>("[data-hub-card]").forEach((card) => {
+          const catMatches = activeCategory === "all" || card.dataset.category === activeCategory;
+          const queryMatches = !query || (card.dataset.searchText ?? "").includes(query);
+          const visible = typeMatches && catMatches && queryMatches;
+          card.classList.toggle("hidden", !visible);
+          if (visible) sectionVisibleCount++;
+        });
+
+        const showSection =
+          typeMatches && (sectionVisibleCount > 0 || (activeCategory === "all" && !query));
+        section.classList.toggle("hidden", !showSection);
+        totalVisible += sectionVisibleCount;
+      });
+
+      emptyEl?.classList.toggle("hidden", totalVisible > 0);
+    };
+
+    typeButtons.forEach((btn) => {
+      if (btn.dataset.hubType === activeType) {
+        setActiveButton(typeButtons, btn);
+      }
+
+      btn.addEventListener("click", () => {
+        activeType = btn.dataset.hubType ?? "all";
+        setActiveButton(typeButtons, btn);
+        applyFilters();
+
+        const url = new URL(window.location.href);
+        if (activeType === "all") {
+          url.searchParams.delete("type");
+        } else {
+          url.searchParams.set("type", activeType);
+        }
+        window.history.replaceState({}, "", url);
+      });
+    });
+
+    catButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeCategory = btn.dataset.hubCategory ?? "all";
-        buttons.forEach((item) => {
-          const isActive = item === btn;
-          item.setAttribute("aria-pressed", String(isActive));
-          item.classList.toggle("bg-brand-soft", isActive);
-          item.classList.toggle("text-brand", isActive);
-          item.classList.toggle("font-bold", isActive);
-          item.classList.toggle("border-brand/25", isActive);
-          item.classList.toggle("text-text-muted", !isActive);
-          item.classList.toggle("font-medium", !isActive);
-          item.classList.toggle("border-transparent", !isActive);
-        });
+        setActiveButton(catButtons, btn);
         applyFilters();
       });
     });
@@ -260,5 +384,7 @@ const GITHUB_URL = "https://github.com/Hyun-Tak-Lee";
       query = searchInput.value.trim().toLowerCase();
       applyFilters();
     });
+
+    applyFilters();
   });
 </script>

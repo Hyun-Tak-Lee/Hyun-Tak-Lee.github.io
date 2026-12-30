@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ArrowLeftIcon from "@components/icons/ArrowLeftIcon.astro";
-import { PROJECT_STATUS_LABEL, type ProjectEntry } from "@data/projects";
+import { PROJECT_STATUS_LABEL, PROJECT_TYPE_LABEL, type ProjectEntry } from "@data/projects";
 
 interface Props {
   project: ProjectEntry;
@@ -20,6 +20,9 @@ const hasLinks = Boolean(project.demoUrl || project.repoUrl);
     <header class="p-6 medium:p-8 expanded:p-10 rounded-3xl bg-surface-container border border-glass-border shadow-neumorphism space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1 rounded-full bg-brand-soft border border-brand/25 text-brand font-bold">
+            {PROJECT_TYPE_LABEL[project.type]}
+          </span>
           <span class="px-2.5 py-1 rounded-full bg-brand-muted border border-brand/25 text-brand font-bold uppercase tracking-wider">
             {project.category}
           </span>
